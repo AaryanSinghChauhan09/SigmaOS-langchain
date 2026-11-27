@@ -1,0 +1,5 @@
+[component]
+name = "SigmaOS-langchain"
+version = "0.1.0"
+category = "tools"
+description = "LangChain LLM chain management for SigmaOS"
