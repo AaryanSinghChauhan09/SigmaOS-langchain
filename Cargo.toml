@@ -8,3 +8,10 @@ description = "SigmaOS langchain component"
 [lib]
 name = "langchain"
 path = "src/lib.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+
+[[bin]]
+name = "sigmaos-langchain"
+path = "src/main.rs"
