@@ -14,3 +14,13 @@ cargo test
 ```
 
 Part of the SigmaOS multi-repository component ecosystem.
+
+## Usage
+
+```bash
+sigmaos-langchain --help    # list | run <prompt> | status
+```
+
+## Commands
+
+`list | run <prompt> | status`
