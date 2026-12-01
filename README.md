@@ -1,22 +1,30 @@
 # SigmaOS-langchain
 
-**LangChain LLM chain management for SigmaOS**
+LangChain AI framework compatibility layer for SigmaOS
 
-Part of [SigmaOS](https://github.com/AaryanSinghChauhan09/Sigma).
+- **Category:** AI Framework
+- **Engine:** Rust
+- **Language:** Rust
+
+## Build & Test
+
+```sh
+cargo build
+cargo test
+```
+
+Part of the SigmaOS multi-repository component ecosystem.
 
 ## Usage
+
 ```bash
-sigmaos-langchain --help
+sigmaos-langchain --help    # list | run <prompt> | status
 ```
-## License
-GPL-3.0-or-later
+
+## Commands
+
+`list | run <prompt> | status`
 
 ## See Also
 
-Related SigmaOS **tools** repositories:
-
-- [SigmaOS-blender](../SigmaOS-blender/README.md) — Blender project/file manager, reads .blend file metadata (magic bytes, version)
-- [SigmaOS-cline](../SigmaOS-cline/README.md) — AI-powered code editor integration for SigmaOS
-- [SigmaOS-codexcli](../SigmaOS-codexcli/README.md) — OpenAI Codex CLI integration for SigmaOS
-- [SigmaOS-crewai](../SigmaOS-crewai/README.md) — CrewAI multi-agent orchestration for SigmaOS
-- [SigmaOS-cryptomator](../SigmaOS-cryptomator/README.md) — Cryptomator vault management for SigmaOS
+- [SigmaOS-local-ai](../SigmaOS-local-ai/README.md) — local AI runtime- [SigmaOS-crewai](../SigmaOS-crewai/README.md) — agent framework

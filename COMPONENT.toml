@@ -1,5 +1,16 @@
 [component]
 name = "SigmaOS-langchain"
-version = "0.1.0"
-category = "tools"
-description = "LangChain LLM chain management for SigmaOS"
+tier = 2
+stability = "beta"
+language = "rust"
+description = "LangChain AI framework compatibility layer for SigmaOS"
+upstream = []
+
+[contract]
+provides = ["component"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "Compiles and passes AAA unit tests"
+next_milestone = "Hardware and runtime integration"

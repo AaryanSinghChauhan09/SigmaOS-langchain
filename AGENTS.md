@@ -1,3 +1,11 @@
 # AGENTS.md — SigmaOS-langchain
-Category: tools
-Follow SigmaOS development guidelines: AAA tests, no unsafe, no hardcoded credentials.
+
+Machine-readable rules for AI agents working in this repository.
+
+## Rules
+
+- Single `main` branch; feature branches only for work needing tests, merged after tests pass.
+- No hardcoded secrets — env vars or secret manager only.
+- GPL-3.0-or-later. SigmaOS identity only; no upstream project references.
+- Docs live in the GitHub Wiki; keep `docs/` minimal staging content.
+- Follow SOLID, DRY, KISS, YAGNI; fail-fast errors; secure defaults.
