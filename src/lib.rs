@@ -217,7 +217,10 @@ impl Langchain {
     }
 
     pub fn add_message(&mut self, chain_id: &str, message: Message) -> Result<(), LangchainError> {
-        let chain = self.chains.get_mut(chain_id).ok_or_else(|| LangchainError::ChainNotFound(chain_id.into()))?;
+        let chain = self
+            .chains
+            .get_mut(chain_id)
+            .ok_or_else(|| LangchainError::ChainNotFound(chain_id.into()))?;
         chain.messages.push(message);
         Ok(())
     }
@@ -229,7 +232,9 @@ impl Langchain {
         let base = std::env::var("XDG_STATE_HOME")
             .map(PathBuf::from)
             .unwrap_or_else(|_| {
-                let mut p = std::env::var("HOME").map(PathBuf::from).unwrap_or_else(|_| PathBuf::from("/tmp"));
+                let mut p = std::env::var("HOME")
+                    .map(PathBuf::from)
+                    .unwrap_or_else(|_| PathBuf::from("/tmp"));
                 p.push(".local/state");
                 p
             });
@@ -252,7 +257,19 @@ impl Langchain {
         if let Some(p) = path.parent() {
             std::fs::create_dir_all(p).map_err(|e| e.to_string())?;
         }
-        std::fs::write(path, j).map_err(|e| e.to_string())
+        // Atomic write via sibling temp file + rename; owner-only mode —
+        // langchain state must not be world-writable state.
+        let mut tmp = path.clone().into_os_string();
+        tmp.push(".tmp");
+        let tmp = PathBuf::from(tmp);
+        std::fs::write(&tmp, j).map_err(|e| e.to_string())?;
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            std::fs::set_permissions(&tmp, std::fs::Permissions::from_mode(0o600))
+                .map_err(|e| e.to_string())?;
+        }
+        std::fs::rename(&tmp, path).map_err(|e| e.to_string())
     }
 
     pub fn load_from(path: &PathBuf) -> Result<Self, String> {
@@ -273,7 +290,9 @@ impl Langchain {
 }
 
 impl Default for Langchain {
-    fn default() -> Self { Self::new() }
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 #[cfg(test)]

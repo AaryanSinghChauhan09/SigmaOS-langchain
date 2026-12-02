@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS Langchain CLI
 
-use langchain::{Chain, Langchain, Message, MemoryType, Model, ModelType, Prompt};
+use langchain::{Chain, Langchain, MemoryType, Message, Model, ModelType, Prompt};
 use std::path::PathBuf;
 use std::process::exit;
 
@@ -72,8 +72,12 @@ fn main() {
                 if args.len() != 7 {
                     return Err("usage: sigmaos-langchain add-model <id> <name> <type> <endpoint> <max_tokens> <temp>".into());
                 }
-                let max_tokens: u32 = args[5].parse().map_err(|_| "invalid max_tokens".to_string())?;
-                let temperature: f32 = args[6].parse().map_err(|_| "invalid temperature".to_string())?;
+                let max_tokens: u32 = args[5]
+                    .parse()
+                    .map_err(|_| "invalid max_tokens".to_string())?;
+                let temperature: f32 = args[6]
+                    .parse()
+                    .map_err(|_| "invalid temperature".to_string())?;
                 let model = Model {
                     id: args[1].clone(),
                     name: args[2].clone(),
@@ -96,13 +100,19 @@ fn main() {
             }
             "list-models" => {
                 for m in mgr.list_models() {
-                    println!("{} — {} ({:?}) — {} — max={} temp={}", m.id, m.name, m.kind, m.api_endpoint, m.max_tokens, m.temperature);
+                    println!(
+                        "{} — {} ({:?}) — {} — max={} temp={}",
+                        m.id, m.name, m.kind, m.api_endpoint, m.max_tokens, m.temperature
+                    );
                 }
                 println!("count: {}", mgr.model_count());
             }
             "add-prompt" => {
                 if args.len() < 5 {
-                    return Err("usage: sigmaos-langchain add-prompt <id> <name> <template> [vars...]".into());
+                    return Err(
+                        "usage: sigmaos-langchain add-prompt <id> <name> <template> [vars...]"
+                            .into(),
+                    );
                 }
                 let vars: Vec<String> = args.iter().skip(5).cloned().collect();
                 let prompt = Prompt {
@@ -155,18 +165,31 @@ fn main() {
             }
             "list-chains" => {
                 for c in mgr.list_chains() {
-                    println!("{} — {} — model={} prompt={} memory={:?} messages={}", c.id, c.name, c.model_id, c.prompt_id, c.memory_type, c.messages.len());
+                    println!(
+                        "{} — {} — model={} prompt={} memory={:?} messages={}",
+                        c.id,
+                        c.name,
+                        c.model_id,
+                        c.prompt_id,
+                        c.memory_type,
+                        c.messages.len()
+                    );
                 }
                 println!("count: {}", mgr.chain_count());
             }
             "add-message" => {
                 if args.len() != 4 {
-                    return Err("usage: sigmaos-langchain add-message <chain_id> <role> <content>".into());
+                    return Err(
+                        "usage: sigmaos-langchain add-message <chain_id> <role> <content>".into(),
+                    );
                 }
                 let msg = Message {
                     role: args[2].clone(),
                     content: args[3].clone(),
-                    timestamp: std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs(),
+                    timestamp: std::time::SystemTime::now()
+                        .duration_since(std::time::UNIX_EPOCH)
+                        .unwrap()
+                        .as_secs(),
                 };
                 mgr.add_message(&args[1], msg).map_err(|e| e.to_string())?;
                 save(&mgr)?;
