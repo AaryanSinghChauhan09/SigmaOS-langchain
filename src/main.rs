@@ -188,7 +188,7 @@ fn main() {
                     content: args[3].clone(),
                     timestamp: std::time::SystemTime::now()
                         .duration_since(std::time::UNIX_EPOCH)
-                        .unwrap()
+                        .unwrap_or_default()
                         .as_secs(),
                 };
                 mgr.add_message(&args[1], msg).map_err(|e| e.to_string())?;
