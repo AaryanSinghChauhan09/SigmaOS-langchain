@@ -9,3 +9,7 @@ Machine-readable rules for AI agents working in this repository.
 - GPL-3.0-or-later. SigmaOS identity only; no upstream project references.
 - Docs live in the GitHub Wiki; keep `docs/` minimal staging content.
 - Follow SOLID, DRY, KISS, YAGNI; fail-fast errors; secure defaults.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-langchain-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
