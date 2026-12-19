@@ -1,6 +1,6 @@
 ---
 name: sigmaos-langchain-maintenance
-description: Maintain SigmaOS-langchain (system): LangChain AI framework compatibility layer for SigmaOS
+description: "Maintain SigmaOS-langchain (system): LangChain AI framework compatibility layer for SigmaOS"
 ---
 
 # SigmaOS-langchain Maintenance & Parity Skill
