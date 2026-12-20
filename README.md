@@ -27,4 +27,4 @@ sigmaos-langchain --help    # list | run <prompt> | status
 
 ## See Also
 
-- [SigmaOS-local-ai](../SigmaOS-local-ai/README.md) — local AI runtime- [SigmaOS-crewai](../SigmaOS-crewai/README.md) — agent framework
+- [SigmaOS-local-ai](https://github.com/AaryanSinghChauhan09/SigmaOS-local-ai) — local AI runtime- [SigmaOS-crewai](https://github.com/AaryanSinghChauhan09/SigmaOS-crewai) — agent framework
