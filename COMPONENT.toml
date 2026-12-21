@@ -7,7 +7,7 @@ description = "LangChain AI framework compatibility layer for SigmaOS"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-langchain"]
 depends_on = []
 
 [maturity]
