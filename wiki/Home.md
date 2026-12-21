@@ -4,7 +4,7 @@ LangChain AI framework compatibility layer for SigmaOS
 
 ## Overview
 
-`SigmaOS-langchain` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-langchain` — LangChain AI framework compatibility layer for SigmaOS. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
