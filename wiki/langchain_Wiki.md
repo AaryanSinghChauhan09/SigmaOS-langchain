@@ -6,7 +6,7 @@ LangChain AI framework compatibility layer for SigmaOS
 
 SigmaOS-langchain is a SigmaOS component. **Language:** rust · **Tier:** 2 · **Stability:** beta
 
-**Provides:** `component`
+**Provides:** `sigmaos-langchain`
 
 **Depends on:** (none)
 
